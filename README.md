@@ -51,3 +51,9 @@ python -X utf8 tools/map_readonly.py
 | corpus/originais/ | Os três arquivos enviados pelo proprietário, preservados com SHA-256 |
 
 Os ZIPs, o PDF e os dados originais de análise foram preservados. O ZIP de transferência continua sendo a referência da versão 0.1.0. O manifesto desta pasta cobre os arquivos de trabalho da versão 0.2.0 e o catálogo está vinculado ao commit do repositório externo. Mantenha o corpus comercial e seus derivados privados.
+
+## Biblioteca de timbres
+
+[Catálogo de estilos e receitas para pedais físicos](estilos-de-musica/README.md)
+
+[Receitas de worship, chorus, rock e samba/bossa](SDD/10-Receitas-de-timbre.md)

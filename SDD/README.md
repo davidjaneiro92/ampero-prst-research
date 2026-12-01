@@ -21,3 +21,9 @@ Esta é a documentação de trabalho do projeto. A versão 0.4.1 reúne a análi
 - O inventário liga os 30 presets às suas tabelas de cenas, slots e valores. A distribuição de cada offset e os 30 dumps completos também estão em Markdown. [Inventário](evidencias/Inventario.md) · [Mapa byte a byte](evidencias/Mapa-byte-a-byte.md) · [Dumps](evidencias/hex/)
 - Os originais, os dados estruturados e os verificadores continuam na pasta do projeto. O README de referência tem os comandos de reprodução. [Corpus](../Ampero_II_Stage_SDD/corpus/originais/) · [Mapa PRST/USB](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json) · [Dados do editor](../Ampero_II_Stage_SDD/evidencias/editor_local_1_5_1.json) · [Verificadores e instruções](../Ampero_II_Stage_SDD/README.md)
 - O inspetor lê um PRST ou compara dois por seção. O plano detalha as amostras necessárias para validar os campos restantes no editor e no equipamento. [Inspetor](../Ampero_II_Stage_SDD/tools/inspect_prst.py) · [Regras do projeto](../Ampero_II_Stage_SDD/AGENTS.md) · [Plano de validação](05-Plano-de-validacao.md)
+
+## Biblioteca de timbres
+
+[Catálogo de estilos e receitas para pedais físicos](../estilos-de-musica/README.md)
+
+[Receitas de worship, chorus, rock e samba/bossa](10-Receitas-de-timbre.md)
