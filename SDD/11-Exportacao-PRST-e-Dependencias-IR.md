@@ -1,6 +1,6 @@
 # 11 · Especificação da exportação PRST e das dependências de IR
 
-**Alvo validado na pesquisa** — Hotone Ampero II Stage V1.7.0. **Ferramenta** — CLI C# com SDK .NET 10 LTS. O código da CLI está na cópia local em validação. [Comandos](../README.md#ferramenta-cnet)
+**Alvo validado na pesquisa** — Hotone Ampero II Stage V1.7.0. **Ferramenta** — CLI C# com SDK .NET 10 LTS. [Código da CLI](../tools/AmperoPreset/Ampero.Prst.csproj) · [Comandos](../README.md#ferramenta-cnet)
 
 ## Contrato atual da CLI
 

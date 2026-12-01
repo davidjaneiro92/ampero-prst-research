@@ -7,3 +7,6 @@ __pycache__/
 *.namb
 *.clo
 *.wav
+
+/tools/AmperoPreset/bin/
+/tools/AmperoPreset/obj/

@@ -6,7 +6,7 @@ Este pacote privado é a transferência técnica do projeto Timbre guitarra. O o
 
 ## Ferramenta C#/.NET
 
-Na implementação local em validação, o projeto `tools/AmperoPreset/Ampero.Prst.csproj` usa o SDK .NET 10 LTS. A ferramenta lê, compara, verifica e exporta presets sem depender de Python ou de bibliotecas nativas. Os scripts históricos de análise de IR e capturas USB continuam na seção de reprodução da pesquisa.
+O [projeto Ampero.Prst](tools/AmperoPreset/Ampero.Prst.csproj) usa o SDK .NET 10 LTS. A ferramenta lê, compara, verifica e exporta presets sem depender de Python ou de bibliotecas nativas. Os scripts históricos de análise de IR e capturas USB continuam na seção de reprodução da pesquisa.
 
 ```powershell
 dotnet run --project tools/AmperoPreset -- inspect "presets_teste/WORSHIP SOLO.prst"
