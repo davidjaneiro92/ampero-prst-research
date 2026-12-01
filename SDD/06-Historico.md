@@ -120,3 +120,11 @@ O arquivo carrega as cenas **AMBIENT** e **SECO**, com o mesmo drive, IRs e volu
 ### Revisão WORSHIP SOLO V2
 
 Os WAVs de referência e de teste estão em `referencias/`. Em janelas ativas de 100 ms, a mediana da fração de energia lateral foi 21,6% na referência e 2,0% no teste. A V2 preserva drive, amps, IRs e roteamento. Na cena AMBIENT, usa Digital Delay S (Mix 19, L 425, R 71%, Feedback 24) e Velvet Verb HQ (Mix 32, Decay 68, Mod Depth 0). A cena SECO desliga os dois. O arquivo passou nos leitores offline. [WORSHIP SOLO V2](../presets_teste/WORSHIP%20SOLO%20V2.prst)
+
+## Ferramenta PRST em C#
+
+A CLI .NET 10 reproduz os hashes e os parâmetros dos 30 presets do ZIP de referência. A exportação offline reaproveita o layout e modifica somente os campos float32 LE solicitados. O teste de importação física permanece pendente para arquivos escritos por esta CLI. [Comandos](../README.md#ferramenta-cnet)
+
+## Biblioteca local de IRs
+
+Em 01/12/2026, os seis WAVs da pasta indicada pelo proprietário foram comparados por SHA-256 com as cópias na biblioteca. A extração dos quatro ZIPs do TONE3000 resultou em mais 131 WAVs verificados. [Inventário e specs do fluxo](11-Exportacao-PRST-e-Dependencias-IR.md)

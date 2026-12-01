@@ -5,6 +5,6 @@
 - **Aplicações para testar** — rock clássico, blues rock e crunch. [Receita](../../../../estilos-de-musica/rock-classico/README.md)
 - **Licença** — T3K. Baixe no site de origem. A redistribuição do arquivo exige permissão do autor. [Página do IR](<https://www.tone3000.com/tones/45022>)
 
-O WAV e a importação na Ampero ainda precisam ser conferidos antes de vincular esse IR a um preset específico.
+A pasta local `irs/locais/tone3000/Marshall/1960TV-Greenback-4x12/45022/` contém 120 WAVs conferidos contra o ZIP. A importação na Ampero ainda precisa ser validada.
 
 [Voltar à biblioteca](../../../README.md)

@@ -66,6 +66,10 @@ O Dual Delay usa o mesmo `ValToStr_025`. Em CLEAN WORSHIP, `L Sync=1` e `Time L=
 
 Os 30 originais e três backups locais usam Base64 canônico em uma linha, JSON compacto com uma lista de bytes e um fluxo LZO1X com final `11 00 00`. Nas 30 imagens de 7.605 bytes do kit, verificadas contra os SHA-256, testamos todas as posições candidatas para soma de bytes de 16 e 32 bits, CRC16-CCITT com valor inicial `0` ou `FFFF`, CRC32 e Adler32. O cálculo usou a imagem inteira com a posição candidata excluída e a comparação testou as duas ordens de bytes. A busca retornou zero posições consistentes para esses seis cálculos. Outros escopos ou algoritmos continuam em aberto. [Resultados da checagem](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json)
 
+## Reexportação em .NET
+
+A CLI .NET verificou 30 presets e reexportou o WORSHIP SOLO V2 com zero diferenças nos 7.605 bytes descomprimidos. O resultado é offline. [Evidência e testes pendentes](11-Exportacao-PRST-e-Dependencias-IR.md#evidência-e-aceite)
+
 ## Aceitação pelo editor e confirmação no equipamento
 
 A Hotone publica os dois KK como arquivos para importação pela opção Import Patch / Choose Local do software. Isso dá ao leitor duas amostras públicas do formato e um fluxo documentado de importação. As regras de validação de cada campo e a aceitação de um arquivo modificado exigem ensaio específico na versão de destino. A captura de Firmware Settings informa **V1.7.0** no equipamento do proprietário. A lista oficial associa essa versão ao editor 1.5.1 que foi encontrado instalado e o upstream também usou V1.7.0 nas capturas. [Registro da captura](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json) · [Lista oficial de firmware](https://www.hotone.com/support/2?pid=83&tid=1)

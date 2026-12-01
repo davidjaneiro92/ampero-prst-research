@@ -4,6 +4,27 @@
 
 Este pacote privado é a transferência técnica do projeto Timbre guitarra. O objetivo é dominar o formato de presets da Hotone e a biblioteca de efeitos antes de criar qualquer timbre. A pesquisa não é um editor pronto, nem um conjunto de presets novos.
 
+## Ferramenta C#/.NET
+
+Na implementação local em validação, o projeto `tools/AmperoPreset/Ampero.Prst.csproj` usa o SDK .NET 10 LTS. A ferramenta lê, compara, verifica e exporta presets sem depender de Python ou de bibliotecas nativas. Os scripts históricos de análise de IR e capturas USB continuam na seção de reprodução da pesquisa.
+
+```powershell
+dotnet run --project tools/AmperoPreset -- inspect "presets_teste/WORSHIP SOLO.prst"
+dotnet run --project tools/AmperoPreset -- compare "presets_teste/WORSHIP SOLO.prst" "presets_teste/WORSHIP SOLO V2.prst"
+dotnet run --project tools/AmperoPreset -- verify corpus/originais/PRESETS.zip SDD/ampero_research_readonly.json
+dotnet run --project tools/AmperoPreset -- export base.prst ajustes.json novo.prst
+```
+
+O JSON de ajustes é um array. Veja no relatório de inspeção o código de modelo e os índices físicos, que começam em zero. Use o valor bruto correspondente ao parâmetro daquele modelo.
+
+```json
+[
+  { "scene": 0, "slot": 1, "parameter": 0, "model_code": "0x0700002C", "value": 23.375 }
+]
+```
+
+O exemplo é ilustrativo. O comando exige que o código corresponda ao slot, escreve somente os floats escolhidos, confere a releitura da imagem e exige um caminho de saída novo. O arquivo fica disponível para importação manual após validação. A exportação C# foi avaliada offline. A conversão automática de receitas em valores do catálogo fica para uma etapa posterior.
+
 ## Comece aqui
 
 1. Leia as regras do projeto e a especificação atual. [AGENTS.md](AGENTS.md) · [SDD](docs/01-SDD.md)
@@ -53,6 +74,8 @@ python -X utf8 tools/map_readonly.py
 Os ZIPs, o PDF e os dados originais de análise foram preservados. O ZIP de transferência continua sendo a referência da versão 0.1.0. O manifesto desta pasta cobre os arquivos de trabalho da versão 0.2.0 e o catálogo está vinculado ao commit do repositório externo. Mantenha o corpus comercial e seus derivados privados.
 
 ## Biblioteca de timbres
+
+[Catálogo de IRs](irs/README.md) · [Specs de exportação e dependências de IR](SDD/11-Exportacao-PRST-e-Dependencias-IR.md)
 
 [Catálogo de estilos e receitas para pedais físicos](estilos-de-musica/README.md)
 

@@ -57,7 +57,9 @@ O primeiro lote pode usar o mesmo preset de teste exportado três vezes. A prime
 
 Não executar B enquanto a autorização for apenas leitura. Algumas informações podem não existir dentro do PRST, mas em dados globais. Se não houver mudança no export, investigar essa possibilidade e não inventar offset.
 
-## Fase C — writer e validação de importação, futura
+## Fase C — writer e validação de importação
+
+O round-trip .NET da V2, o teste isolado de parâmetro e a recusa de sobrescrita já passaram offline. O próximo marco é o aceite do arquivo gerado no editor e na Stage. [Evidências e critérios](11-Exportacao-PRST-e-Dependencias-IR.md#evidência-e-aceite)
 
 1. Preservar original, criar cópia em diretório separado, validar representação de todos os campos conhecidos e desconhecidos. A escrita não pode depender de regras adivinhadas.
 2. Testar round-trip sem mudança: bytes descompactados idênticos, hash idêntico; Base64/LZO comprimido pode diferir semântica, mas comparar conteúdo. Verificar cabeçalho/trailer e tamanho conforme versão.
@@ -73,7 +75,7 @@ Referência de áudio isolado WAV estéreo, 15–30 s, notas/ritmo, cauda em sil
 
 O estudo de leitura está concluído para os dois leiautes e o corpus disponível. A estrutura, os modelos, os parâmetros e as dependências observáveis têm referências, e as hipóteses restantes têm testes diferenciais definidos.
 
-A futura primeira criação pode partir de uma cadeia e de um leiaute já estudados, com alterações nos campos conhecidos e preservação dos demais bytes. Cada campo inferido pede uma amostra controlada quando for usado. Um preset próprio só fica validado após passar pela importação e pela conferência das configurações na versão de destino. [Resultado da análise](09-Fechamento-offline.md)
+Uma nova criação pode partir de uma cadeia e de um leiaute já estudados, com alterações nos campos conhecidos e preservação dos demais bytes. Cada campo inferido pede uma amostra controlada quando for usado. Um preset próprio só fica validado após passar pela importação e pela conferência das configurações na versão de destino. [Resultado da análise](09-Fechamento-offline.md)
 
 ## Matriz de evidência (modelo)
 

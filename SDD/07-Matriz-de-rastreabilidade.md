@@ -48,6 +48,10 @@ Os hashes por origem e as linhas do catálogo estão no mapa gerado. [Mapa JSON]
 | Recursos IR | código no modelo | índice de upload | UInt32 de modelo e índice por representação | CONFIRMADO OFFLINE para os códigos de User IR 1, 2, 4, 5 e 7 nos PRST. O vínculo com cada WAV depende do inventário externo. [Cruzamento do kit](04-IR.md) |
 | Resolução de User IR | `252 + 1200×cena + 100×slot + 28` | mesma fórmula a partir de 256 | Float32, ID 7 do widget `Resolution` | CONFIRMADO OFFLINE para as 170 ocorrências em 0. O editor documenta as duas opções Normal e High. A associação numérica permanece em aberto. [Editor](08-Editor-Oficial.md#sincronização-e-ir) |
 
+## Implementação e evidências operacionais
+
+A [especificação do exportador .NET e dos IRs](11-Exportacao-PRST-e-Dependencias-IR.md) registra quais campos a CLI edita, sua verificação por hash e os testes pendentes no equipamento. Os níveis de evidência dos outros campos continuam nesta matriz.
+
 ## Regras para o leitor
 
 - Para o corpus, validar Base64, lista de bytes, fluxo LZO1X, tamanho de 7.605 ou 7.701, limites de seção e permutação da ordem. O proprietário confirmou o uso do kit original na V1.7.0. As regras de aceitação de arquivos modificados permanecem em aberto. [Validação do kit](09-Fechamento-offline.md#aceitação-pelo-editor-e-confirmação-no-equipamento)

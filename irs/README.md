@@ -11,6 +11,8 @@ A biblioteca reúne referências por marca e modelo de caixa. As sugestões de u
 
 Os pacotes selecionados usam a licença T3K. O autor autoriza baixar e usar o IR, e a redistribuição do WAV exige permissão. O catálogo aponta para o botão de download na origem. A API exige conta autenticada. [IRs no TONE3000](https://www.tone3000.com/search?format=ir) · [Documentação da API](https://www.tone3000.com/api)
 
+Na cópia local, os quatro pacotes somam 131 WAVs verificados contra os ZIPs originais, em `locais/tone3000/`. [Inventário de pastas e contrato do preset](../SDD/11-Exportacao-PRST-e-Dependencias-IR.md)
+
 ## Kit adquirido
 
 Na cópia de trabalho do proprietário, a pasta `locais/kit-comercial/` agrupa os seis WAVs originais por marca ou identificação do kit. Os WAVs ficam protegidos pelo `.gitignore`. [Slots originais do kit](../SDD/04-IR.md#slots-segundo-o-vendedor)

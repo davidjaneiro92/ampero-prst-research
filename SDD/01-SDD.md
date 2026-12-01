@@ -3,14 +3,14 @@
 **Sistema:** Ampero Preset Studio (nome de trabalho, não produto existente)  
 **Dispositivo:** Hotone Ampero II Stage  
 **Firmware alvo:** V1.7.0, confirmado na tela Firmware Settings do equipamento do proprietário.  
-**Versão do documento:** 0.4.1 — 30/11/2026  
+**Versão do documento:** 0.4.2 — 01/12/2026<br>
 **Status:** análise offline concluída nas amostras disponíveis. Funcionamento do kit original na Stage V1.7.0 confirmado pelo proprietário.
 
 ## 1. Propósito e escopo
 
 O proprietário deseja desenvolver a capacidade de criar timbres próprios diretamente importáveis, com controle exato das configurações, sem depender de vendedores de presets. A prioridade musical é melhorar ambiência e modulações para worship sem trocar a Ampero. Os presets comerciais formam o corpus privado de estudo. Para o primeiro teste, o proprietário autorizou a criação de um arquivo de solo worship com ambiência estéreo e drive sem modulação. [Primeiro teste](06-Historico.md#primeiro-teste-worship-solo)
 
-O sistema futuro poderá analisar, validar e, depois de validação, construir arquivos exportáveis. O formato de transporte USB é uma fonte de evidência, não requisito de escrita direta. Capturas NAM e IRs constituem recursos externos referenciados, não plugins VST de reverb. Não prometer replicação perfeita de um timbre a partir de áudio; vários equipamentos e configurações produzem resultados semelhantes.
+A CLI atual analisa, compara, verifica e reexporta presets a partir de uma base com ajustes em parâmetros brutos. [Especificação operacional](11-Exportacao-PRST-e-Dependencias-IR.md) O formato de transporte USB é uma fonte de evidência, não requisito de escrita direta. Capturas NAM e IRs constituem recursos externos referenciados, não plugins VST de reverb. Não prometer replicação perfeita de um timbre a partir de áudio; vários equipamentos e configurações produzem resultados semelhantes.
 
 ## 2. Fontes e metodologia
 
@@ -42,7 +42,7 @@ A análise recalcula os hashes, campos e distribuições dos 30 presets, confere
 | R09 | Investigar integridade, header, trailer, versão e campos reservados | Dez seções e extensão do leiaute longo confirmadas. Seis cálculos de integridade sobre a imagem inteira testados. Regras completas do editor em aberto. |
 | R10 | Analisar IRs e referências a slots e preservar dependências | Seis WAV revalidados. Três presets usam o slot 7 nas cinco cenas. Arquivo do slot 7 pendente. |
 | R11 | Gerar documentação e permitir repetição offline | Esta entrega |
-| R12 | Escrever arquivos importáveis com preservação de campos desconhecidos | Primeiro arquivo de teste montado e reaberto com os dois leitores offline. |
+| R12 | Escrever arquivos importáveis com preservação de campos desconhecidos | Primeiro teste histórico reaberto offline. A CLI .NET também reexportou a V2 com hash descomprimido idêntico. O aceite físico desse exportador está pendente. |
 | R13 | Validar os arquivos no editor e no equipamento | Originais do kit confirmados pelo proprietário. Importação do WORSHIP SOLO na Stage V1.7.0 confirmada pelo proprietário. Avaliação do timbre em andamento. |
 | R14 | Equalizar volumes e testar timbres A/B estéreo, sem shimmer | Futuro |
 | R15 | Não utilizar hardware ou gerar timbres sem autorização | Obrigatório |
@@ -65,7 +65,9 @@ flowchart LR
 
 `RawPreset` guarda a imagem completa, hash, metadados de origem e versão quando conhecida. `Preset` distingue `PhysicalSlotIndex` e `ChainPosition`. `EffectModel` contém categoria, código bruto e versão do catálogo. `ParameterDefinition` contém ID e metadados de exibição. `ParameterValue` mantém o valor bruto e a interpretação disponível. `Scene` guarda valores e estados específicos. `RoutingGraph` depende dos campos de topologia validados. `ResourceReference` guarda o slot do recurso, o hash e o formato quando disponíveis.
 
-## 5. Arquitetura futura em C#/.NET
+## 5. Arquitetura C#/.NET
+
+A implementação atual é a CLI `tools/AmperoPreset`. `Program.cs` recebe os comandos, `Preset.cs` interpreta e edita a imagem e `Lzo1x.cs` implementa a compressão. A estrutura abaixo descreve uma proposta de evolução.
 
 ```
 Ampero.PresetStudio.sln
@@ -78,7 +80,7 @@ Ampero.PresetStudio.sln
   docs/                           SDD, ADRs, mapa de campos, protocolos
 ```
 
-Princípios: SRP (separar transporte, compressão, interpretação e validação), OCP (parsers por versão), ISP (interfaces pequenas), DIP (injeção de decoder/catalog). Strategy para parser e codecs, Factory para selecionar versão validada, Repository para catálogo, Specification para constraints. Generics para resultados tipados, LINQ para agrupamento e consultas, expressões lambda para filtros; delegates para operações de inspeção sem acoplar o transporte. Nada disso foi implementado em C# ainda. O verificador Python serve de referência testada.
+Princípios: SRP (separar transporte, compressão, interpretação e validação), OCP (parsers por versão), ISP (interfaces pequenas), DIP (injeção de decoder/catalog). Strategy para parser e codecs, Factory para selecionar versão validada, Repository para catálogo, Specification para constraints. Generics para resultados tipados, LINQ para agrupamento e consultas, expressões lambda para filtros; delegates para operações de inspeção sem acoplar o transporte. A divisão em projetos e os padrões acima fazem parte da proposta de evolução. O verificador Python serve de referência para as verificações históricas.
 
 Exemplo conceitual somente leitura:
 

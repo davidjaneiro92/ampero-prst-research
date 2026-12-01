@@ -4,6 +4,8 @@ Esta é a documentação de trabalho do projeto. A versão 0.4.1 reúne a análi
 
 ## Documentação
 
+A especificação operacional atual reúne a CLI .NET, o fluxo de exportação e as dependências de IR. [11 · Exportação PRST e dependências de IR](11-Exportacao-PRST-e-Dependencias-IR.md)
+
 | Arquivo | Conteúdo |
 |---|---|
 | [01 · SDD](01-SDD.md) | Escopo, requisitos, fontes e arquitetura proposta |
@@ -17,6 +19,9 @@ Esta é a documentação de trabalho do projeto. A versão 0.4.1 reúne a análi
 | [09 · Análise offline](09-Fechamento-offline.md) | Duas variantes de PRST, leitor validado em 35 arquivos e evidência para cenas, EXP, mixer e Sync |
 
 ## Evidências e ferramentas
+
+- [CLI C# para inspeção, comparação, verificação e exportação PRST](../README.md#ferramenta-cnet).
+
 
 - O inventário liga os 30 presets às suas tabelas de cenas, slots e valores. A distribuição de cada offset e os 30 dumps completos também estão em Markdown. [Inventário](evidencias/Inventario.md) · [Mapa byte a byte](evidencias/Mapa-byte-a-byte.md) · [Dumps](evidencias/hex/)
 - Os originais, os dados estruturados e os verificadores continuam na pasta do projeto. O README de referência tem os comandos de reprodução. [Corpus](../Ampero_II_Stage_SDD/corpus/originais/) · [Mapa PRST/USB](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json) · [Dados do editor](../Ampero_II_Stage_SDD/evidencias/editor_local_1_5_1.json) · [Verificadores e instruções](../Ampero_II_Stage_SDD/README.md)
