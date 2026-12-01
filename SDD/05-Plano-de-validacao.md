@@ -45,7 +45,7 @@ A captura do equipamento confirma o firmware V1.7.0. A instalação consultada i
 
 ### Amostras diferenciais para as hipóteses em aberto
 
-O primeiro lote pode usar o mesmo preset de teste exportado três vezes. A primeira imagem é a referência. Para a segunda, mude apenas `A Pan` do Mixer Node. Para a terceira, volte à referência e mude apenas a curva de um alvo EXP que já esteja atribuído. Registre os valores na tela e o firmware. O comparador por seção testa o Float32 em 7203 e o vetor iniciado em 7369. Esse lote valida dois campos inferidos e prepara as comparações de topologia e importação. [Comparador](../Ampero_II_Stage_SDD/tools/inspect_prst.py) · [Resultados diferenciais atuais](09-Fechamento-offline.md)
+O primeiro lote pode usar o mesmo preset de teste exportado três vezes. A primeira imagem é a referência. Para a segunda, mude apenas `A Pan` do Mixer Node. Para a terceira, volte à referência e mude apenas a curva de um alvo EXP que já esteja atribuído. Registre os valores na tela e o firmware. O comparador por seção testa o Float32 em 7203 e o vetor iniciado em 7369. Esse lote valida dois campos inferidos e prepara as comparações de topologia e importação. [Comparador](../tools/inspect_prst.py) · [Resultados diferenciais atuais](09-Fechamento-offline.md)
 
 - Um PRST de referência exportado duas vezes na mesma versão do editor e firmware. A repetição distingue campos voláteis de alterações intencionais.
 - A mesma cadeia com os mesmos modelos, ordem, níveis e cenas em modos serial e paralelo. Em amostras adicionais, mude apenas o ponto de split, o de merge, o pan de uma saída ou a fonte da cadeia A. Isso isola a seção 6 e o candidato 6699.

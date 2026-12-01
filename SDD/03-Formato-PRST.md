@@ -2,7 +2,7 @@
 
 ## Envelope
 
-Cada arquivo do corpus contém texto Base64. Após a decodificação, a lista JSON de inteiros de 0 a 255 representa o fluxo LZO1X. A descompactação consome o fluxo desde o primeiro byte. Os 30 arquivos do kit produzem 7.605 bytes. Os dois da Hotone Japan e os três backups locais produzem 7.701 bytes. O verificador original usa o tamanho do kit. O inspetor valida os dois leiautes. [Inspetor](../Ampero_II_Stage_SDD/tools/inspect_prst.py)
+Cada arquivo do corpus contém texto Base64. Após a decodificação, a lista JSON de inteiros de 0 a 255 representa o fluxo LZO1X. A descompactação consome o fluxo desde o primeiro byte. Os 30 arquivos do kit produzem 7.605 bytes. Os dois da Hotone Japan e os três backups locais produzem 7.701 bytes. O verificador original usa o tamanho do kit. O inspetor valida os dois leiautes. [Inspetor](../tools/inspect_prst.py)
 
 Resumo da leitura dos dois leiautes.
 
@@ -13,11 +13,11 @@ raw = decompress_bounded_lzo1x(compressed)
 validate_section_tags_and_lengths(raw, known_layout_for_size(len(raw)))
 ```
 
-A representação de escrita e a aceitação pelo editor permanecem em aberto. [Verificador de leitura](../Ampero_II_Stage_SDD/tools/verify_readonly.py)
+A representação de escrita e a aceitação pelo editor permanecem em aberto. [Verificador de leitura](../tools/verify_readonly.py)
 
 ## Estrutura das seções
 
-CONFIRMADO OFFLINE nos 35 PRST inspecionados. A imagem descompactada tem dez seções consecutivas. Cada cabeçalho contém dois `UInt32 LE`, primeiro o identificador de 0 a 9 e depois o comprimento do corpo em bytes. O próximo cabeçalho começa em `offset + 8 + comprimento`. A tabela abaixo usa os offsets dos 30 arquivos do kit. Na variante de 7.701, o comprimento do corpo da seção 7 passa a 266, deslocando as seções 8 e 9 em 96 bytes. [Comparação das variantes](09-Fechamento-offline.md#amostras-e-validação) · [Mapa do kit e USB](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json)
+CONFIRMADO OFFLINE nos 35 PRST inspecionados. A imagem descompactada tem dez seções consecutivas. Cada cabeçalho contém dois `UInt32 LE`, primeiro o identificador de 0 a 9 e depois o comprimento do corpo em bytes. O próximo cabeçalho começa em `offset + 8 + comprimento`. A tabela abaixo usa os offsets dos 30 arquivos do kit. Na variante de 7.701, o comprimento do corpo da seção 7 passa a 266, deslocando as seções 8 e 9 em 96 bytes. [Comparação das variantes](09-Fechamento-offline.md#amostras-e-validação) · [Mapa do kit e USB](../evidencias/mapeamento_codex.json)
 
 | ID | Cabeçalho | Início do corpo | Fim exclusivo | Bytes | Evidência do corpo |
 |---:|---:|---:|---:|---:|---|
@@ -56,7 +56,7 @@ Offsets começam em zero, com limites finais inclusivos. Os tipos multibyte usam
 | 7249 | 7272 | 24 | duas tabelas candidatas de 12 UInt8 | associação EXP em investigação |
 | 7524 | 7604 | 81 | 27 triplas FF 00 00 | correspondência estrutural com seção 9 USB |
 
-Leia o nome até NUL e preserve os bytes posteriores no campo. `order[posição]` retorna o slot físico e inclui posições vazias. Os pares `(0xFF, 0xFFFFFFFF)` identificam os 85 slots vazios. Os 275 pares preenchidos são compartilhados pelas cinco cenas, que armazenam parâmetros e flags próprios. A categoria resolve códigos repetidos. Por exemplo, `0x07000083` aparece quatro vezes como `AMP` (4) no corpus e também consta como `PRE AMP` (5) no catálogo. [Catálogo e ocorrências](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json)
+Leia o nome até NUL e preserve os bytes posteriores no campo. `order[posição]` retorna o slot físico e inclui posições vazias. Os pares `(0xFF, 0xFFFFFFFF)` identificam os 85 slots vazios. Os 275 pares preenchidos são compartilhados pelas cinco cenas, que armazenam parâmetros e flags próprios. A categoria resolve códigos repetidos. Por exemplo, `0x07000083` aparece quatro vezes como `AMP` (4) no corpus e também consta como `PRE AMP` (5) no catálogo. [Catálogo e ocorrências](../evidencias/mapeamento_codex.json)
 
 ## Fórmulas e leitura
 

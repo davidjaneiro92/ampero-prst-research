@@ -1,6 +1,6 @@
 # Editor oficial Ampero II no Windows
 
-O executável `Ampero II.exe` em `C:\Program Files\Hotone\Ampero II` informa `ProductVersion` e `FileVersion` iguais a **1.5.1**. Os catálogos legíveis ficam em `data/flutter_assets/assets/data/`. A inspeção usou os metadados do executável, o manifesto de assets e quatro arquivos JSON. A captura de Firmware Settings da pedaleira do proprietário confirma **V1.7.0** no equipamento. [Registro da captura](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json)
+O executável `Ampero II.exe` em `C:\Program Files\Hotone\Ampero II` informa `ProductVersion` e `FileVersion` iguais a **1.5.1**. Os catálogos legíveis ficam em `data/flutter_assets/assets/data/`. A inspeção usou os metadados do executável, o manifesto de assets e quatro arquivos JSON. A captura de Firmware Settings da pedaleira do proprietário confirma **V1.7.0** no equipamento. [Registro da captura](../evidencias/variantes_prst_offline.json)
 
 ## Catálogos instalados
 
@@ -11,7 +11,7 @@ O executável `Ampero II.exe` em `C:\Program Files\Hotone\Ampero II` informa `Pr
 | `v1.0.8_alg_data.json` | 17 | 579 | 573 | 3.064 | 63/63 |
 | `v1.0.9_alg_data.json` | 18 | 609 | 603 | 3.214 | 63/63 |
 
-**CONFIRMADO OFFLINE.** O resultado de `ampero2.catalog_build.build` sobre o asset `v1.0.9` é igual ao `catalog.json` do commit fixado, após interpretar ambos como JSON. A comparação cobre todas as categorias, modelos e widgets da versão normalizada. O fabricante identifica a planilha de origem como `Ampero II Series_FX List_V20_260613.xlsx`. [Conversor do upstream](../Ampero_II_Stage_SDD/vendor/hotone-ampero-2/ampero2/catalog_build.py) · [Hashes e comparação](../Ampero_II_Stage_SDD/evidencias/editor_local_1_5_1.json)
+**CONFIRMADO OFFLINE.** O resultado de `ampero2.catalog_build.build` sobre o asset `v1.0.9` é igual ao `catalog.json` do commit fixado, após interpretar ambos como JSON. A comparação cobre todas as categorias, modelos e widgets da versão normalizada. O fabricante identifica a planilha de origem como `Ampero II Series_FX List_V20_260613.xlsx`. [Conversor do upstream](../vendor/hotone-ampero-2/ampero2/catalog_build.py) · [Hashes e comparação](../evidencias/editor_local_1_5_1.json)
 
 Para os 63 modelos do kit, os IDs e os metadados de widgets são numericamente equivalentes nas quatro versões comparadas. As seis diferenças textuais são o `DefaultValue` de Volume (ID 1) nos User IR 1, 2, 4, 5 e 7, de `"50.0"` para `"50"`, e o `Step` do Time R do Dual Delay (ID 4), de `"1.0"` para `"1"`.
 

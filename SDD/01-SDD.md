@@ -25,7 +25,7 @@ A CLI atual analisa, compara, verifica e reexporta presets a partir de uma base 
 - S9: captura do firmware e três backups locais de 7.701 bytes. Dois têm as mesmas configurações dos respectivos originais do kit, com um marcador atualizado e a seção 7 ampliada. [Comparação dos backups](09-Fechamento-offline.md#backups-da-pedaleira-do-proprietário)
 - S10: relato do proprietário de importação e funcionamento dos presets originais e IRs do kit na Stage V1.7.0. [Registro do teste do kit](09-Fechamento-offline.md#aceitação-pelo-editor-e-confirmação-no-equipamento)
 
-A análise recalcula os hashes, campos e distribuições dos 30 presets, confere os 30 dumps e tabelas Markdown e reproduz as métricas dos seis WAV. O cruzamento com o catálogo e os 13 dumps USB confirma os dez cabeçalhos de seção e a tabela de categorias por slot. A matriz indica os campos que ainda dependem de mudança isolada no editor. [Verificação](../Ampero_II_Stage_SDD/evidencias/verification_codex.log) · [Matriz de rastreabilidade](07-Matriz-de-rastreabilidade.md)
+A análise recalcula os hashes, campos e distribuições dos 30 presets, confere os 30 dumps e tabelas Markdown e reproduz as métricas dos seis WAV. O cruzamento com o catálogo e os 13 dumps USB confirma os dez cabeçalhos de seção e a tabela de categorias por slot. A matriz indica os campos que ainda dependem de mudança isolada no editor. [Verificação](../evidencias/verification_codex.log) · [Matriz de rastreabilidade](07-Matriz-de-rastreabilidade.md)
 
 ## 3. Requisitos
 

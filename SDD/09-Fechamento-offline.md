@@ -4,7 +4,7 @@
 
 ## Amostras e validação
 
-O acervo inclui 30 presets do kit, três backups locais, 13 ocorrências de dumps USB do upstream e dois presets de Koichi Korenaga publicados pela Hotone Japan como KK Kitchen Sink Live e Rec. Os nomes no arquivo são `KK Basic HT` e `KK Line HT`. O ZIP adicional do GitHub contém os mesmos 62 arquivos do commit `9c868b04d90e4d5a33b3bd2cf7683dc2fedc18f3`. [Publicação das amostras](https://www.hotone.jp/blog/1175) · [Hashes e dados por amostra](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json)
+O acervo inclui 30 presets do kit, três backups locais, 13 ocorrências de dumps USB do upstream e dois presets de Koichi Korenaga publicados pela Hotone Japan como KK Kitchen Sink Live e Rec. Os nomes no arquivo são `KK Basic HT` e `KK Line HT`. O ZIP adicional do GitHub contém os mesmos 62 arquivos do commit `9c868b04d90e4d5a33b3bd2cf7683dc2fedc18f3`. [Publicação das amostras](https://www.hotone.jp/blog/1175) · [Hashes e dados por amostra](../evidencias/variantes_prst_offline.json)
 
 | Formato observado | Tamanho descompactado | Início da seção 0 | Corpo da seção 7 | Início dos corpos 8 e 9 |
 |---|---:|---:|---:|---|
@@ -14,7 +14,7 @@ O acervo inclui 30 presets do kit, três backups locais, 13 ocorrências de dump
 
 As duas variantes de PRST têm o mesmo envelope Base64 → JSON de bytes → LZO1X e as mesmas dez seções. As seções 0–6 têm os mesmos comprimentos. A variante longa traz 96 bytes extras na seção 7. A partir da seção 8, o deslocamento entre os PRST é 96 bytes. A imagem USB começa com quatro bytes de índice do patch. O campo em 26 vale 2 nos 30 do kit e 3 nos cinco PRST longos. Como o USB longo contém ambos os valores no campo correspondente, o leitor identifica o leiaute pela estrutura e pelo comprimento. **CONFIRMADO OFFLINE nas amostras.**
 
-O inspetor leu os 35 binários, seus nomes, seções, ordens e cenas. Em modo de comparação ele agrupa diferenças por seção, com offsets dos dois arquivos. A rodada voltou a conferir os 30 hashes, os 45.000 valores, as 7.605 distribuições de bytes e os hashes dos seis WAVs. Foram testados arquivos idênticos, variantes de tamanho diferente e entradas inválidas. O teste foi em Windows e Python 3.12 com `lzokay 2.1.0`. Para rodar o inspetor, use o clone local e a biblioteca `lzokay`. [Inspetor somente leitura](../Ampero_II_Stage_SDD/tools/inspect_prst.py) · [Verificador do kit](../Ampero_II_Stage_SDD/tools/verify_readonly.py)
+O inspetor leu os 35 binários, seus nomes, seções, ordens e cenas. Em modo de comparação ele agrupa diferenças por seção, com offsets dos dois arquivos. A rodada voltou a conferir os 30 hashes, os 45.000 valores, as 7.605 distribuições de bytes e os hashes dos seis WAVs. Foram testados arquivos idênticos, variantes de tamanho diferente e entradas inválidas. O teste foi em Windows e Python 3.12 com `lzokay 2.1.0`. Para rodar o inspetor, use o clone local e a biblioteca `lzokay`. [Inspetor somente leitura](../tools/inspect_prst.py) · [Verificador do kit](../tools/verify_readonly.py)
 
 ```powershell
 python -B -X utf8 Ampero_II_Stage_SDD/tools/inspect_prst.py "arquivo.prst"
@@ -23,9 +23,9 @@ python -B -X utf8 Ampero_II_Stage_SDD/tools/inspect_prst.py "antes.prst" "depois
 
 ## Backups da pedaleira do proprietário
 
-Após realinhar os corpos das seções, os pares `A04-3 → A55-3 MARSHALL HENDRIX` e `A05-3 → A56-3 VOX WORSHIP` apresentam duas diferenças de corpo. O primeiro byte em 26 passou de `02` para `03` e a seção 7 ganhou 96 bytes `FF` no intervalo `[7417, 7513)`. O campo de comprimento em 7243 passou de 170 para 266. Os parâmetros, as cenas, o roteamento e o restante do conteúdo coincidem byte a byte. O candidato a A Pan em 7203 vale 0 em ambos os lados dos dois pares. **CONFIRMADO OFFLINE.** [Comparação por seção e hashes](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json)
+Após realinhar os corpos das seções, os pares `A04-3 → A55-3 MARSHALL HENDRIX` e `A05-3 → A56-3 VOX WORSHIP` apresentam duas diferenças de corpo. O primeiro byte em 26 passou de `02` para `03` e a seção 7 ganhou 96 bytes `FF` no intervalo `[7417, 7513)`. O campo de comprimento em 7243 passou de 170 para 266. Os parâmetros, as cenas, o roteamento e o restante do conteúdo coincidem byte a byte. O candidato a A Pan em 7203 vale 0 em ambos os lados dos dois pares. **CONFIRMADO OFFLINE.** [Comparação por seção e hashes](../evidencias/variantes_prst_offline.json)
 
-O terceiro backup, `A01-1 Ampero To Stage`, também tem 7.701 bytes. Sua extensão de seção 7 guarda 12 Float32 LE em 0 e 12 em 600, padrão também observado nos KK e no USB. As duas formas de preenchimento mostram que o conteúdo deve ser preservado para cada arquivo. O Quick Access candidato em 135 contém `03 07 08 00 00 00`, primeiro exemplo de PRST do acervo com os três primeiros bytes preenchidos. A associação aos três alvos ainda requer uma alteração isolada. [Dados dos backups](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json)
+O terceiro backup, `A01-1 Ampero To Stage`, também tem 7.701 bytes. Sua extensão de seção 7 guarda 12 Float32 LE em 0 e 12 em 600, padrão também observado nos KK e no USB. As duas formas de preenchimento mostram que o conteúdo deve ser preservado para cada arquivo. O Quick Access candidato em 135 contém `03 07 08 00 00 00`, primeiro exemplo de PRST do acervo com os três primeiros bytes preenchidos. A associação aos três alvos ainda requer uma alteração isolada. [Dados dos backups](../evidencias/variantes_prst_offline.json)
 
 ## Cenas e herança de valores
 
@@ -64,7 +64,7 @@ O Dual Delay usa o mesmo `ValToStr_025`. Em CLEAN WORSHIP, `L Sync=1` e `Time L=
 
 ## Checagem final do envelope e da integridade
 
-Os 30 originais e três backups locais usam Base64 canônico em uma linha, JSON compacto com uma lista de bytes e um fluxo LZO1X com final `11 00 00`. Nas 30 imagens de 7.605 bytes do kit, verificadas contra os SHA-256, testamos todas as posições candidatas para soma de bytes de 16 e 32 bits, CRC16-CCITT com valor inicial `0` ou `FFFF`, CRC32 e Adler32. O cálculo usou a imagem inteira com a posição candidata excluída e a comparação testou as duas ordens de bytes. A busca retornou zero posições consistentes para esses seis cálculos. Outros escopos ou algoritmos continuam em aberto. [Resultados da checagem](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json)
+Os 30 originais e três backups locais usam Base64 canônico em uma linha, JSON compacto com uma lista de bytes e um fluxo LZO1X com final `11 00 00`. Nas 30 imagens de 7.605 bytes do kit, verificadas contra os SHA-256, testamos todas as posições candidatas para soma de bytes de 16 e 32 bits, CRC16-CCITT com valor inicial `0` ou `FFFF`, CRC32 e Adler32. O cálculo usou a imagem inteira com a posição candidata excluída e a comparação testou as duas ordens de bytes. A busca retornou zero posições consistentes para esses seis cálculos. Outros escopos ou algoritmos continuam em aberto. [Resultados da checagem](../evidencias/variantes_prst_offline.json)
 
 ## Reexportação em .NET
 
@@ -72,8 +72,8 @@ A CLI .NET verificou 30 presets e reexportou o WORSHIP SOLO V2 com zero diferen�
 
 ## Aceitação pelo editor e confirmação no equipamento
 
-A Hotone publica os dois KK como arquivos para importação pela opção Import Patch / Choose Local do software. Isso dá ao leitor duas amostras públicas do formato e um fluxo documentado de importação. As regras de validação de cada campo e a aceitação de um arquivo modificado exigem ensaio específico na versão de destino. A captura de Firmware Settings informa **V1.7.0** no equipamento do proprietário. A lista oficial associa essa versão ao editor 1.5.1 que foi encontrado instalado e o upstream também usou V1.7.0 nas capturas. [Registro da captura](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json) · [Lista oficial de firmware](https://www.hotone.com/support/2?pid=83&tid=1)
+A Hotone publica os dois KK como arquivos para importação pela opção Import Patch / Choose Local do software. Isso dá ao leitor duas amostras públicas do formato e um fluxo documentado de importação. As regras de validação de cada campo e a aceitação de um arquivo modificado exigem ensaio específico na versão de destino. A captura de Firmware Settings informa **V1.7.0** no equipamento do proprietário. A lista oficial associa essa versão ao editor 1.5.1 que foi encontrado instalado e o upstream também usou V1.7.0 nas capturas. [Registro da captura](../evidencias/variantes_prst_offline.json) · [Lista oficial de firmware](https://www.hotone.com/support/2?pid=83&tid=1)
 
-O proprietário informou que importou os presets e os IRs originais do kit e que funcionaram na Stage V1.7.0. Os três arquivos de `backupAmpero` conferem com os hashes já registrados. O relato confirma o uso dos originais na configuração atual. A identidade do áudio associado a User IR 7 permanece em aberto. [Relato e hashes](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json) · [IRs](04-IR.md)
+O proprietário informou que importou os presets e os IRs originais do kit e que funcionaram na Stage V1.7.0. Os três arquivos de `backupAmpero` conferem com os hashes já registrados. O relato confirma o uso dos originais na configuração atual. A identidade do áudio associado a User IR 7 permanece em aberto. [Relato e hashes](../evidencias/variantes_prst_offline.json) · [IRs](04-IR.md)
 
 O estudo de leitura está fechado para as amostras disponíveis. A primeira criação autorizada usou os campos mapeados e conservou a estrutura do roteamento. O proprietário confirmou a importação e o funcionamento do WORSHIP SOLO na Stage V1.7.0. A avaliação do timbre em execução segue em andamento. [Primeiro teste](06-Historico.md#primeiro-teste-worship-solo) · [Plano de validação](05-Plano-de-validacao.md)

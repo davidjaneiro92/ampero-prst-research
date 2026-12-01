@@ -14,10 +14,10 @@
 | U96 | `docs/captures/ampero-sysex-capture2-2026-09-07.txt:42–44`. Pick Strumming. |
 | IR | Seis WAV em `IMPULSE+RESPONSE.zip` e duas páginas do PDF do kit. |
 | Editor oficial | Ampero II 1.5.1 para Windows, asset `v1.0.9_alg_data.json`. As descrições de parâmetros complementam a comparação feita com USB e PRST. [Editor](08-Editor-Oficial.md) |
-| KK Live / Rec | Dois PRST de Koichi Korenaga publicados pela Hotone Japan. 7.701 bytes, cinco cenas nomeadas e alvos EXP preenchidos. [Publicação](https://www.hotone.jp/blog/1175) · [Hashes](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json) |
+| KK Live / Rec | Dois PRST de Koichi Korenaga publicados pela Hotone Japan. 7.701 bytes, cinco cenas nomeadas e alvos EXP preenchidos. [Publicação](https://www.hotone.jp/blog/1175) · [Hashes](../evidencias/variantes_prst_offline.json) |
 | Backups locais | Três exports de 7.701 bytes. Os pares com o kit preservam os corpos, com o marcador 2 → 3 e uma extensão de 96 bytes. A captura do equipamento confirma V1.7.0. [Comparação](09-Fechamento-offline.md#backups-da-pedaleira-do-proprietário) |
 
-Os hashes por origem e as linhas do catálogo estão no mapa gerado. [Mapa JSON](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json) · [JSON de análise original](../Ampero_II_Stage_SDD/evidencias/ampero_research_readonly.json) · [Upstream fixado](https://github.com/jpfaria/hotone-ampero-2/tree/9c868b04d90e4d5a33b3bd2cf7683dc2fedc18f3)
+Os hashes por origem e as linhas do catálogo estão no mapa gerado. [Mapa JSON](../evidencias/mapeamento_codex.json) · [JSON de análise original](../evidencias/ampero_research_readonly.json) · [Upstream fixado](https://github.com/jpfaria/hotone-ampero-2/tree/9c868b04d90e4d5a33b3bd2cf7683dc2fedc18f3)
 
 ## Estrutura de arquivo e campos
 

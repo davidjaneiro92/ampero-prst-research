@@ -1,5 +1,7 @@
 # Repositório de referência e protocolo USB
 
+[Especificação detalhada do USB-MIDI](12-Especificacao-USB-MIDI.md)
+
 ## Identidade e proveniência
 
 - Nome exato: `jpfaria/hotone-ampero-2`.
@@ -30,15 +32,15 @@
 | `tools/build_reference.py:17` | Geração da referência de comandos, catálogo e EQ global |
 | `skills/`, `.claude-plugin/` e `docs/superpowers/` | Guia do CLI e projeto do fluxo de timbre. O script `build_patch.py` monta planos para o CLI USB. |
 
-Os 13 dumps examinados representam oito imagens binárias diferentes. O mapa inclui o arquivo, as linhas da captura quando aplicável e o SHA-256 da imagem de cada ocorrência. A suíte offline passou em 135 testes. Dois testes de entrega de sinais POSIX ao próprio processo foram excluídos no Windows. [Mapa dos dumps](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json) · [Registro dos testes](../Ampero_II_Stage_SDD/evidencias/verification_codex.log)
+Os 13 dumps examinados representam oito imagens binárias diferentes. O mapa inclui o arquivo, as linhas da captura quando aplicável e o SHA-256 da imagem de cada ocorrência. A suíte offline passou em 135 testes. Dois testes de entrega de sinais POSIX ao próprio processo foram excluídos no Windows. [Mapa dos dumps](../evidencias/mapeamento_codex.json) · [Registro dos testes](../evidencias/verification_codex.log)
 
 ## Catálogo
 
-O catálogo integral tem 39.099 linhas, 609 entradas em 18 categorias, 603 códigos distintos e 3.214 widgets. O conversor usa o asset `v1.0.9_alg_data.json` e conserva `Name`, `ID`, `knobID`, `Type`, `SubType`, `DefaultValue`, `DisplayMin`, `DisplayMax`, `Step`, `Codeing`, `Sync` e `SyncDefault` quando presentes. A execução do conversor sobre o asset da instalação oficial 1.5.1 reproduziu integralmente o JSON do upstream. O asset original ajuda a interpretar os efeitos pelas descrições mais longas. [Editor oficial](08-Editor-Oficial.md) · [Catálogo normalizado](../Ampero_II_Stage_SDD/vendor/hotone-ampero-2/ampero2/catalog.json)
+O catálogo integral tem 39.099 linhas, 609 entradas em 18 categorias, 603 códigos distintos e 3.214 widgets. O conversor usa o asset `v1.0.9_alg_data.json` e conserva `Name`, `ID`, `knobID`, `Type`, `SubType`, `DefaultValue`, `DisplayMin`, `DisplayMax`, `Step`, `Codeing`, `Sync` e `SyncDefault` quando presentes. A execução do conversor sobre o asset da instalação oficial 1.5.1 reproduziu integralmente o JSON do upstream. O asset original ajuda a interpretar os efeitos pelas descrições mais longas. [Editor oficial](08-Editor-Oficial.md) · [Catálogo normalizado](../vendor/hotone-ampero-2/ampero2/catalog.json)
 
 Seis códigos HQ são compartilhados entre AMP e PRE AMP. A chave `(categoria, código)` evita que uma entrada sobrescreva outra como acontece no dicionário por código de `Catalog.__init__`. No corpus, os 275 slots preenchidos e seus 63 códigos foram resolvidos usando a categoria armazenada. Os metadados de todos os modelos observados, incluindo IDs não contíguos, estão no mapa JSON com linha do catálogo e ocorrências por preset.
 
-O catálogo contém 99 nomes de codificador `ValToStr_*`. Tipos brutos dos widgets são `0`, `2`, `3` e `4`. A implementação das conversões, a tabela de figuras rítmicas, o significado de todos os enums, as unidades e os limites de DSP ainda exigem evidência específica. `Sync` no widget de controle identifica o ID do parâmetro afetado nos exemplos observados, como `L Sync` e `Time L` no Dual Delay. [Mapa de parâmetros](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json)
+O catálogo contém 99 nomes de codificador `ValToStr_*`. Tipos brutos dos widgets são `0`, `2`, `3` e `4`. A implementação das conversões, a tabela de figuras rítmicas, o significado de todos os enums, as unidades e os limites de DSP ainda exigem evidência específica. `Sync` no widget de controle identifica o ID do parâmetro afetado nos exemplos observados, como `L Sync` e `Time L` no Dual Delay. [Mapa de parâmetros](../evidencias/mapeamento_codex.json)
 
 ## USB versus arquivo exportado
 

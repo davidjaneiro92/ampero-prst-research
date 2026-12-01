@@ -85,7 +85,7 @@ O leitor reproduziu os 30 hashes de saída, 45.000 valores e todas as 7.605 dist
 - Reproduzidos no Windows os hashes e parâmetros dos PRST, os anexos e as métricas dos WAVs. Continuam em aberto a semântica de alguns campos e a aceitação de arquivos pelo editor.
 - Confirmado User IR 7 ativo nas cinco cenas de três presets A06. O AC30 de 96 kHz tem o canal direito zerado. As associações do PDF foram cruzadas com todos os presets.
 
-Links da rodada. [Mapa JSON](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.json) · [Matriz](07-Matriz-de-rastreabilidade.md) · [Log](../Ampero_II_Stage_SDD/evidencias/verification_codex.log)
+Links da rodada. [Mapa JSON](../evidencias/mapeamento_codex.json) · [Matriz](07-Matriz-de-rastreabilidade.md) · [Log](../evidencias/verification_codex.log)
 
 ## 30/11/2026 — pasta SDD e editor oficial, versão 0.3.0
 
@@ -101,7 +101,7 @@ Links da rodada. [Mapa JSON](../Ampero_II_Stage_SDD/evidencias/mapeamento_codex.
 - Os dois KK publicados pela Hotone Japan confirmaram um PRST longo de 7.701 bytes com seção 7 de 266 bytes. O leitor e o comparador por seção foram verificados com as duas variantes e 32 presets.
 - O cruzamento dos KK, do kit e das capturas USB identificou máscaras candidatas de cena, alvos EXP e posições candidatas de mixer. Os manuais e os catálogos oficiais sustentam quatro códigos de divisão de tempo. A reprodução das configurações e a aceitação pelo editor na versão de destino continuam pendentes.
 
-[Dados por amostra](../Ampero_II_Stage_SDD/evidencias/variantes_prst_offline.json) · [Análise offline](09-Fechamento-offline.md)
+[Dados por amostra](../evidencias/variantes_prst_offline.json) · [Análise offline](09-Fechamento-offline.md)
 
 ### Firmware e backups locais
 
@@ -115,7 +115,7 @@ O proprietário importou os presets e os IRs do kit e relatou que funcionaram em
 
 O proprietário pediu um preset de drive para solo worship com os IRs do kit, ambiência estéreo e modulação desativada. O teste usa a estrutura de 7.605 bytes e preserva a seção de roteamento do VOX + MATCHLESS. O Prince of Drive foi ajustado para alimentar os dois amplificadores, Voxy 30HW TB com **User IR 1 (AC30)** e Match 30 Clean com **User IR 2 (Match)**. O Cloud estéreo usa Mix 27, Pre Delay 45, Decay 74 e Mod 0. Os slots de modulação e delay foram esvaziados.
 
-O arquivo carrega as cenas **AMBIENT** e **SECO**, com o mesmo drive, IRs e volume gravado. A cena SECO desliga o Cloud. Os códigos de FS1 e FS2 foram configurados para cenas 1 e 2. Os dois leitores do projeto reproduziram todos os bytes do arquivo. O proprietário confirmou a importação e o funcionamento do preset na Stage V1.7.0. A avaliação do timbre em execução segue em andamento. [Arquivo de teste](../presets_teste/WORSHIP%20SOLO.prst) · [Parâmetros, offsets e hashes](../Ampero_II_Stage_SDD/evidencias/worship_solo_teste.json)
+O arquivo carrega as cenas **AMBIENT** e **SECO**, com o mesmo drive, IRs e volume gravado. A cena SECO desliga o Cloud. Os códigos de FS1 e FS2 foram configurados para cenas 1 e 2. Os dois leitores do projeto reproduziram todos os bytes do arquivo. O proprietário confirmou a importação e o funcionamento do preset na Stage V1.7.0. A avaliação do timbre em execução segue em andamento. [Arquivo de teste](../presets_teste/WORSHIP%20SOLO.prst) · [Parâmetros, offsets e hashes](../evidencias/worship_solo_teste.json)
 
 ### Revisão WORSHIP SOLO V2
 
