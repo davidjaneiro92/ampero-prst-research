@@ -1,0 +1,9 @@
+# Prompt inicial para o Codex
+
+Leia integralmente AGENTS.md, README.md, todos os documentos em docs/ e as evidências. Estou continuando uma engenharia reversa já iniciada no ChatGPT. Não gere novos presets, IRs ou outros arquivos importáveis e não faça qualquer operação na pedaleira. O objetivo atual é concluir a investigação offline, documentar tudo e preparar um plano verificável para testes futuros.
+
+Clone https://github.com/jpfaria/hotone-ampero-2.git em vendor/hotone-ampero-2, registre o commit e examine a árvore inteira, inclusive código, catálogo JSON integral, ferramentas, testes, capturas e documentação. Compare o formato USB de 7705 bytes com os 30 arquivos PRST de 7605 bytes. Não use um deslocamento global. Reproduza o leitor e valide os 45.000 floats, hashes, ordem, flags e referências IR. Leia os seis WAV e PDF originais; faça correspondência de slots e investigue User IR 7, sem presumir a solução.
+
+Mapeie todos os modelos de efeito e parâmetros, tipos, limites, valores padrão, unidades, enums, sync, footswitches, cenas, roteamento, entradas/saídas, volume, EXP, MIDI, estrutura do cabeçalho e rodapé, integridade, compatibilidade de versão, constraints de DSP e regras de importação. Diferencie o que o upstream realmente prova daquilo que ainda é hipótese. Use o código original como referência em vez de reimplementar antes de entender.
+
+Atualize a SDD e crie uma matriz de rastreabilidade com arquivo, função/linha, commit, fixture, offset, tipo, semântica e status. Não resuma ou descarte as evidências existentes. Gere apenas documentação e ferramentas de inspeção somente leitura. Se a solução depender de exportações controladas de hardware, descreva exatamente quais amostras precisamos, sem executar operações no equipamento. Ao final informe resultados, bloqueios e o próximo passo, não declare conclusão total sem evidência. Mantenha os materiais comerciais privados.

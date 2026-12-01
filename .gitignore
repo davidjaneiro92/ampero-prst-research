@@ -1,0 +1,9 @@
+corpus/
+evidencias/
+vendor/
+__pycache__/
+*.prst
+*.nam
+*.namb
+*.clo
+*.wav

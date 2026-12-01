@@ -1,0 +1,108 @@
+# SDD — Software Design Description / especificação de engenharia reversa
+
+**Sistema:** Ampero Preset Studio (nome de trabalho, não produto existente)  
+**Dispositivo:** Hotone Ampero II Stage  
+**Versão do documento:** 0.2.0 — 30/11/2026  
+**Status:** estrutura do corpus reproduzida offline. Semântica parcial e validação no equipamento pendente.
+
+## 1. Propósito e escopo
+
+O proprietário deseja desenvolver a capacidade de criar timbres próprios diretamente importáveis, com controle exato das configurações, sem depender de vendedores de presets. A prioridade musical é melhorar ambiência e modulações para worship sem trocar a Ampero. Presets comerciais foram comprados a baixo custo como corpus de estudo, não como produto a modificar ou distribuir. O estudo deve permanecer em leitura; a geração será uma fase futura expressamente autorizada.
+
+O sistema futuro poderá analisar, validar e, depois de validação, construir arquivos exportáveis. O formato de transporte USB é uma fonte de evidência, não requisito de escrita direta. Capturas NAM e IRs constituem recursos externos referenciados, não plugins VST de reverb. Não prometer replicação perfeita de um timbre a partir de áudio; vários equipamentos e configurações produzem resultados semelhantes.
+
+## 2. Fontes e metodologia
+
+- S1: PRESETS.zip, 30 arquivos .prst, material adquirido e fornecido pelo usuário.
+- S2: IMPULSE+RESPONSE.zip, seis WAV; entradas de metadados macOS não são amostras.
+- S3: IMPULSE+RESPONSE+AMPERO+STAGE.pdf, duas páginas, instruções do vendedor.
+- S4: repositório MIT com o catálogo e as amostras USB da Stage em firmware V1.7.0, clonado no commit `9c868b04d90e4d5a33b3bd2cf7683dc2fedc18f3`. [Árvore do commit](https://github.com/jpfaria/hotone-ampero-2/tree/9c868b04d90e4d5a33b3bd2cf7683dc2fedc18f3)
+- S5: evidencias/ampero_research_readonly.json — resultados de análise anteriores, revalidados offline nesta entrega para os campos explicitamente lidos pelo verificador.
+- S6: histórico da conversa, incluindo hipóteses, preferências e decisões; não substitui dados primários.
+
+A análise recalcula os hashes, campos e distribuições dos 30 presets, confere os 30 dumps e tabelas Markdown e reproduz as métricas dos seis WAV. O cruzamento com o catálogo e os 13 dumps USB confirma os dez cabeçalhos de seção e a tabela de categorias por slot. A matriz indica os campos que ainda dependem de mudança isolada no editor. [Verificação](../evidencias/verification_codex.log) · [Matriz de rastreabilidade](07-Matriz-de-rastreabilidade.md)
+
+## 3. Requisitos
+
+| ID | Requisito | Estado |
+|---|---|---|
+| R01 | Preservar corpus original e hashes | Confirmado offline |
+| R02 | Decodificar 30 PRST, Base64, JSON de bytes e LZO1X | Confirmado offline |
+| R03 | Ler nome, modelos, ordem, 5 cenas, 25 valores por slot e flags | Confirmado offline quanto à representação |
+| R04 | Ler tempos, nomes de cena e campos auxiliares | Valores recuperados; semântica parcial |
+| R05 | Resolver códigos com catálogo derivado e versão | 63 de 63 códigos do corpus. 609 entradas, 603 códigos e 18 categorias no upstream. |
+| R06 | Mapear limites, defaults, enum, sync, unidades, parâmetros por código | IDs e metadados conciliados. Faltam conversões de exibição, figuras rítmicas e enums completos. |
+| R07 | Mapear todos os tipos de roteamento e divisão/mesclagem de sinal | Quatro presets dual amp compartilham assinatura na seção 6. Semântica dos nós pendente. |
+| R08 | Mapear FS, EXP, MIDI e seleção de cena | Seis códigos FS identificados. Tabelas EXP candidatas. Seis mensagens MIDI identificadas no USB. |
+| R09 | Investigar integridade, header, trailer, versão e campos reservados | Estrutura das dez seções confirmada. Marcadores de versão e regras de integridade do editor pendentes. |
+| R10 | Analisar IRs e referências a slots e preservar dependências | Seis WAV revalidados. Três presets usam o slot 7 nas cinco cenas. Arquivo do slot 7 pendente. |
+| R11 | Gerar documentação e permitir repetição offline | Esta entrega |
+| R12 | Escrever arquivos importáveis com preservação de campos desconhecidos | Futuro, bloqueado |
+| R13 | Validar no editor e dispositivo, sem sobrescrever presets do usuário | Futuro, bloqueado |
+| R14 | Equalizar volumes e testar timbres A/B estéreo, sem shimmer | Futuro |
+| R15 | Não utilizar hardware ou gerar timbres sem autorização | Obrigatório |
+
+## 4. Modelo conceitual (proposta futura)
+
+```mermaid
+flowchart LR
+ A[PRST original] --> B[Decoder Base64 e JSON]
+ B --> C[LZO decoder]
+ C --> D[RawPreset imutável]
+ D --> E[Parser por versão]
+ F[Catálogo de efeitos] --> E
+ E --> G[Preset / Cenas / Slots / Parâmetros]
+ G --> H[Relatório e validador offline]
+ I[WAV / NAM / CLONE] --> J[Inventário de dependências]
+ J --> H
+ H -. autorização e validação futura .-> K[Editor e writer]
+```
+
+`RawPreset` guarda a imagem completa, hash, metadados de origem e versão quando conhecida. `Preset` distingue `PhysicalSlotIndex` e `ChainPosition`. `EffectModel` contém categoria, código bruto e versão do catálogo. `ParameterDefinition` contém ID e metadados de exibição. `ParameterValue` mantém o valor bruto e a interpretação disponível. `Scene` guarda valores e estados específicos. `RoutingGraph` depende dos campos de topologia validados. `ResourceReference` guarda o slot do recurso, o hash e o formato quando disponíveis.
+
+## 5. Arquitetura futura em C#/.NET
+
+```
+Ampero.PresetStudio.sln
+  src/Ampero.Domain/              entidades, value objects, enums conhecidos
+  src/Ampero.Application/         casos de uso AnalyzePreset, VerifyCorpus, CompareExports
+  src/Ampero.Infrastructure/      LZO, JSON, Base64, Binários, WAV, catálogo
+  src/Ampero.Cli/                 inspeção offline e relatórios
+  tests/Ampero.UnitTests/         offsets, endianness, limites, parsing
+  tests/Ampero.IntegrationTests/  corpus privado, hashes, comparação de fixtures
+  docs/                           SDD, ADRs, mapa de campos, protocolos
+```
+
+Princípios: SRP (separar transporte, compressão, interpretação e validação), OCP (parsers por versão), ISP (interfaces pequenas), DIP (injeção de decoder/catalog). Strategy para parser e codecs, Factory para selecionar versão validada, Repository para catálogo, Specification para constraints. Generics para resultados tipados, LINQ para agrupamento e consultas, expressões lambda para filtros; delegates para operações de inspeção sem acoplar o transporte. Nada disso foi implementado em C# ainda. O verificador Python serve de referência testada.
+
+Exemplo conceitual somente leitura:
+
+```csharp
+public interface IPresetDecoder { byte[] Decode(ReadOnlySpan<byte> encoded); }
+public interface IEffectCatalog { bool TryGet(uint code, out EffectDefinition definition); }
+public interface IPresetReader<T> { T Read(ReadOnlyMemory<byte> raw); }
+// offset baseado em evidência offline; não representa uma API de escrita.
+static int ParameterOffset(int scene, int slot, int parameter) {
+    if ((uint)scene >= 5 || (uint)slot >= 12 || (uint)parameter >= 25)
+        throw new ArgumentOutOfRangeException();
+    return 252 + 1200 * scene + 100 * slot + 4 * parameter;
+}
+```
+
+## 6. Decisões de arquitetura
+
+- ADR-001: leitura primeiro; nenhuma escrita ou envio USB nesta fase.
+- ADR-002: preservar bytes desconhecidos e separar campos conhecidos de hipóteses.
+- ADR-003: formatos USB/PRST são modelos separados; mapeamento explícito.
+- ADR-004: catálogo versionado e códigos completos, não apenas sufixos hexadecimais.
+- ADR-005: corpus privado; não distribuir materiais comerciais e não confundir licença MIT do upstream com a licença do kit.
+- ADR-006: teste offline reproduzível antes de validação física.
+- ADR-007: tratamento de IR separado da simulação de amplificador. Se captura já inclui caixa, evitar duplicação de cabinet no futuro; não presumir conteúdo da captura pelo nome.
+
+## 7. Riscos e não requisitos
+
+Firmware desconhecido do usuário, modelos com IDs dependentes da versão, parâmetros fora de faixa, interpretação incorreta de enums, topologia inválida, orçamento DSP, integridade de arquivos, dependências de slots, clipping, perda de dados, possíveis travamentos USB. Não se sabe se cabeçalho/trailer possuem validações adicionais. Não executar comandos experimentais MIDI ou SysEx. A ferramenta não precisa implementar captura real de hardware nem algoritmos novos de reverb; esses recursos não foram demonstrados pelo corpus.
+
+## 8. Critérios de qualidade
+
+Repetibilidade (hash e teste), rastreabilidade (offset, fixture, commit e origem), documentação completa, segurança de operação, versionamento e compatibilidade comprovada, separação de hipótese e fato, preservação de dados desconhecidos. A análise offline pode ser concluída por etapa; a engenharia reversa total exige evidências ainda ausentes, inclusive exportações controladas e validação no editor. Consulte o plano de validação para critérios específicos.
